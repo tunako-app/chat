@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The shared services (PostgreSQL, NATS, OpenFGA, Meilisearch) and the OpenFGA model come from the platform.
+      - uses: actions/checkout@v4
+        with:
+          repository: tunako-app/platform
+          path: platform
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Shared services
+        working-directory: platform
+        run: |
+          npm ci
+          npm run stack:services
+          npm run seed
+      - name: Call engine (LiveKit)
+        run: |
+          npm run dev:env
+          docker compose -f compose.dev.yaml up -d
+      - run: npm ci
+      - run: npm run build
+      - run: npx biome ci .
+      - run: npm test
+        env:
+          PLATFORM_DIR: ${{ github.workspace }}/platform

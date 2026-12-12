@@ -1,0 +1,14 @@
+# LiveKit server config for development. `npm run dev:env` fills in the key and the secret (random, gitignored output).
+# The server is started with `--dev` (a single node, no TURN, no Redis); the webhook is how LiveKit tells Chat who joined
+# and left. host.docker.internal is the machine running Chat (see extra_hosts in compose.dev.yaml).
+port: 5134
+rtc:
+  tcp_port: 5135
+  udp_port: 5136
+  use_external_ip: false
+keys:
+  __API_KEY__: __API_SECRET__
+webhook:
+  api_key: __API_KEY__
+  urls:
+    - http://host.docker.internal:5101/api/livekit/webhook

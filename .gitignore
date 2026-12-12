@@ -1,0 +1,8 @@
+node_modules
+dist
+web/dist
+*.log
+.env
+.env.dev
+dev/livekit.generated.yaml
+web/public/

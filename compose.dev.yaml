@@ -1,0 +1,18 @@
+# Development call engine for Chat: LiveKit (Apache-2.0) in dev mode, signalling on 127.0.0.1:5134, media on 5135/tcp and
+# 5136/udp. The API key and secret come from .env.dev and dev/livekit.generated.yaml, both made (random, gitignored) by
+# `npm run dev:env`: nothing secret is committed. Start with:
+#   npm run dev:env && docker compose -f compose.dev.yaml up -d
+# TODO(platform): LiveKit should move to the shared stack (platform/stack/compose.yaml) once the platform owns it.
+name: tunako-chat-dev
+services:
+  livekit:
+    image: livekit/livekit-server
+    command: ["--dev", "--config", "/etc/livekit.yaml", "--bind", "0.0.0.0"]
+    volumes:
+      - ./dev/livekit.generated.yaml:/etc/livekit.yaml:ro
+    ports:
+      - "127.0.0.1:5134:5134"
+      - "127.0.0.1:5135:5135"
+      - "127.0.0.1:5136:5136/udp"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

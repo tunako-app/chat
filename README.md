@@ -73,6 +73,12 @@ The kit's own variables apply (`DATABASE_URL`, `NATS_URL`, `OPENFGA_URL`, `OIDC_
 
 **Encryption.** A device makes its own keys; its basic credential is `<userId>/<deviceId>` and the server checks it names the caller. Other devices accept a group member only when Chat lists that device with the same signature key. History does not survive a lost device by design (forward secrecy): the recovery bundle is the local history encrypted with a key shown once. The limits, the same for everybody: the admin cannot read, export or recover; a legal hold freezes the ciphertext without opening it.
 
+## Image
+
+Pushing a tag `v*` (for example `git tag v2026.12.1 && git push origin v2026.12.1`) runs `.github/workflows/release.yml`,
+which publishes `ghcr.io/tunako-app/chat:<version>` and `:latest` for `linux/amd64` and `linux/arm64`, with a provenance
+attestation. The image listens on port 5101.
+
 ## The mark
 
 <img src=".github/assets/mark.svg" width="64" height="64" alt="">
